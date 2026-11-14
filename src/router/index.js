@@ -13,6 +13,11 @@ const routes = [
     component: () => import('../views/AboutView.vue')
   },
   {
+    path: '/leave',
+    name: 'leave',
+    component: () => import('../views/LeaveManagement.vue')
+  },
+  {
     path: '/product',
     alias: '/show_product',
     name: 'product',
