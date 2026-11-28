@@ -68,17 +68,20 @@ const routes = [
   {
     path: '/add-employee',
     name: 'add-employee',
-    component: () => import('../views/Add_employee.vue')
+    component: () => import('../views/Add_employee.vue'),
+    meta: { requiresAuth: true }
   },
   {
     path: '/edit-customer/:id',
     name: 'edit-customer',
-    component: () => import('../views/Edit_customer.vue')
+    component: () => import('../views/Edit_customer.vue'),
+    meta: { requiresAuth: true }
   },
   {
     path: '/edit-employee/:id',
     name: 'edit-employee',
-    component: () => import('../views/Edit_employee.vue')
+    component: () => import('../views/Edit_employee.vue'),
+    meta: { requiresAuth: true }
   },
   {
     path: '/edit-contact/:id',

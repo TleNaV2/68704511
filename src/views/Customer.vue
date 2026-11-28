@@ -2,7 +2,7 @@
   <div class="customers-container">
     <div class="header-row">
       <h2 class="mb-0">รายชื่อลูกค้า</h2>
-      <router-link to="/add-customer" class="btn btn-primary">เพิ่มลูกค้า</router-link>
+      <router-link v-if="isLoggedIn" to="/add-customer" class="btn btn-primary">เพิ่มลูกค้า</router-link>
     </div>
 
     <table class="table table-bordered table-striped">
@@ -14,7 +14,7 @@
           <th>นามสกุล</th>
           <th>เบอร์โทร</th>
           <th>ชื่อผู้ใช้</th>
-          <th>จัดการ</th>
+          <th v-if="isLoggedIn">จัดการ</th>
         </tr>
       </thead>
 
@@ -26,7 +26,7 @@
           <td>{{ item.lastName }}</td>
           <td>{{ item.phone }}</td>
           <td>{{ item.username }}</td>
-          <td>
+          <td v-if="isLoggedIn">
             <router-link :to="`/edit-customer/${item.customer_id}`" class="btn btn-warning btn-sm me-1">แก้ไข</router-link>
             <button class="btn btn-danger btn-sm" @click="deleteCustomer(item)">ลบ</button>
           </td>
@@ -55,6 +55,7 @@ export default {
     const customers = ref([]);
     const loading = ref(true);
     const error = ref(null);
+    const isLoggedIn = ref(localStorage.getItem("adminLogin") === "true");
 
     const fetchdata = async () => {
       try {
@@ -106,6 +107,7 @@ export default {
       customers,
       loading,
       error,
+      isLoggedIn,
       deleteCustomer
     };
   }

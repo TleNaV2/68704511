@@ -5,7 +5,7 @@
         <h1>ข้อมูลพนักงาน</h1>
         <p class="lead">รายชื่อพนักงานทั้งหมด</p>
       </div>
-      <router-link to="/add-employee" class="btn btn-primary">เพิ่มพนักงาน</router-link>
+      <router-link v-if="isLoggedIn" to="/add-employee" class="btn btn-primary">เพิ่มพนักงาน</router-link>
     </div>
 
     <table class="employee-table">
@@ -17,7 +17,7 @@
           <th>นามสกุล</th>
           <th>เบอร์โทร</th>
           <th>ชื่อผู้ใช้</th>
-          <th>จัดการ</th>
+          <th v-if="isLoggedIn">จัดการ</th>
         </tr>
       </thead>
 
@@ -29,7 +29,7 @@
           <td>{{ employee.lastName }}</td>
           <td>{{ employee.phone }}</td>
           <td>{{ employee.username }}</td>
-          <td>
+          <td v-if="isLoggedIn">
             <router-link :to="`/edit-employee/${employee.emp_id}`" class="btn btn-warning btn-sm me-1">แก้ไข</router-link>
             <button class="btn btn-danger btn-sm" @click="deleteEmployee(employee)">ลบ</button>
           </td>
@@ -58,6 +58,7 @@ export default {
     const employees = ref([])
     const loading = ref(true)
     const error = ref(null)
+    const isLoggedIn = ref(localStorage.getItem('adminLogin') === 'true')
 
     const fetchEmployees = async () => {
       try {
@@ -109,6 +110,7 @@ export default {
       employees,
       loading,
       error,
+      isLoggedIn,
       deleteEmployee
     }
   }
