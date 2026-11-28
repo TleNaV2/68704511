@@ -36,7 +36,7 @@
 </template>
 
 <script>
-import { API_BASE } from "../config";
+import { API_BASE, apiFetch } from "../config";
 
 export default {
   name: "EditCustomer",
@@ -49,7 +49,7 @@ export default {
   },
   async mounted() {
     try {
-      const res = await fetch(`${API_BASE}/show_customer.php?id=${this.$route.params.id}`);
+      const res = await apiFetch(`${API_BASE}/show_customer.php?id=${this.$route.params.id}`);
       const result = await res.json();
 
       if (!result.success) {
@@ -65,7 +65,7 @@ export default {
   methods: {
     async saveData() {
       try {
-        const res = await fetch(`${API_BASE}/update_customer.php`, {
+        const res = await apiFetch(`${API_BASE}/update_customer.php`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(this.form)

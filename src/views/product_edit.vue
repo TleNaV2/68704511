@@ -121,7 +121,7 @@
 
 <script>
 import { onMounted, ref } from "vue";
-import { API_BASE } from "@/config";
+import { API_BASE, apiFetch } from "@/config";
 
 export default {
   name: "AssetManagement",
@@ -163,7 +163,7 @@ export default {
     async function fetchAssets() {
       loading.value = true;
       try {
-        const result = await readResponse(await fetch(apiUrl));
+        const result = await readResponse(await apiFetch(apiUrl));
         if (!Array.isArray(result.data)) throw new Error("ข้อมูลจากเซิร์ฟเวอร์ไม่ถูกต้อง");
         assets.value = result.data;
       } catch (error) {
@@ -259,7 +259,7 @@ export default {
       if (selectedImage.value) data.append("image", selectedImage.value);
 
       try {
-        const result = await readResponse(await fetch(apiUrl, { method: "POST", body: data }));
+        const result = await readResponse(await apiFetch(apiUrl, { method: "POST", body: data }));
         modalInstance.hide();
         resetForm();
         await fetchAssets();
@@ -278,7 +278,7 @@ export default {
       data.append("action", "delete");
       data.append("asset_id", asset.asset_id);
       try {
-        const result = await readResponse(await fetch(apiUrl, { method: "POST", body: data }));
+        const result = await readResponse(await apiFetch(apiUrl, { method: "POST", body: data }));
         if (editing.value && String(form.value.asset_id) === String(asset.asset_id)) resetForm();
         await fetchAssets();
         showMessage(result.message, "alert-success");

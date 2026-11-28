@@ -1,5 +1,7 @@
 <?php
 include 'condb.php';
+include 'auth.php';
+requireAuthenticatedUser();
 
 header("Content-Type: application/json; charset=utf-8");
 

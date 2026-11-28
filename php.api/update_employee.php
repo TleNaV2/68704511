@@ -1,5 +1,7 @@
 <?php
 include 'condb.php';
+include 'auth.php';
+requireAuthenticatedUser();
 
 $data = json_decode(file_get_contents("php://input"), true);
 
@@ -15,6 +17,14 @@ if (
 }
 
 try {
+    $exists = $conn->prepare("SELECT emp_id FROM employee WHERE emp_id = :id");
+    $exists->execute([':id' => $data['emp_id']]);
+    if (!$exists->fetchColumn()) {
+        http_response_code(404);
+        echo json_encode(["success" => false, "message" => "ไม่พบข้อมูลพนักงาน"]);
+        exit;
+    }
+
     $params = [
         ':id'        => $data['emp_id'],
         ':firstName' => $data['firstName'],
@@ -38,5 +48,7 @@ try {
 
     echo json_encode(["success" => true, "message" => "แก้ไขข้อมูลพนักงานเรียบร้อย"]);
 } catch (PDOException $e) {
-    echo json_encode(["success" => false, "message" => $e->getMessage()]);
+    error_log("Employee update error: " . $e->getMessage());
+    http_response_code(500);
+    echo json_encode(["success" => false, "message" => "ไม่สามารถแก้ไขข้อมูลพนักงานได้"]);
 }

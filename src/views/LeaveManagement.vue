@@ -148,7 +148,7 @@
 </template>
 
 <script>
-import { API_BASE } from '../config'
+import { API_BASE, apiFetch } from '../config'
 
 const apiBase = API_BASE.replace(/\/$/, '')
 
@@ -180,7 +180,7 @@ export default {
   },
   methods: {
     async requestJson (url, options) {
-      const response = await fetch(url, options)
+      const response = await apiFetch(url, options)
       const result = await response.json()
       if (!response.ok || !result.success) {
         throw new Error(result.message || 'ไม่สามารถดำเนินการได้')

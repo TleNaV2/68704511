@@ -1,6 +1,8 @@
 <?php
 
 include 'condb.php';
+include 'auth.php';
+requireAuthenticatedUser();
 
 $data = json_decode(file_get_contents("php://input"), true);
 

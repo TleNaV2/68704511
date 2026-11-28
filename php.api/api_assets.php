@@ -104,6 +104,9 @@ try {
         respond(["error" => "ไม่รองรับคำขอนี้"], 405);
     }
 
+    include_once 'auth.php';
+    requireAuthenticatedUser();
+
     $action = postField('action');
     $assetId = postField('asset_id');
 

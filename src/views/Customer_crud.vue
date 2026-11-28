@@ -88,7 +88,7 @@
 
 <script>
 import { ref, onMounted } from "vue";
-import { API_BASE } from "../config";
+import { API_BASE, apiFetch } from "../config";
 
 export default {
   name: "CustomerList",
@@ -102,7 +102,7 @@ export default {
 
     const fetchCustomers = async () => {
       try {
-        const response = await fetch(`${API_BASE}/show_customer.php`);
+        const response = await apiFetch(`${API_BASE}/show_customer.php`);
         if (!response.ok) {
           throw new Error("ไม่สามารถดึงข้อมูลลูกค้าได้");
         }
@@ -153,7 +153,7 @@ export default {
         : `${API_BASE}/add_customer.php`;
 
       try {
-        const response = await fetch(url, {
+        const response = await apiFetch(url, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(editCustomer.value)
@@ -180,7 +180,7 @@ export default {
     const deleteCustomer = async (id) => {
       if (!confirm("คุณต้องการลบข้อมูลนี้ใช่หรือไม่?")) return;
       try {
-        const response = await fetch(`${API_BASE}/delete_customer.php`, {
+        const response = await apiFetch(`${API_BASE}/delete_customer.php`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ customer_id: id })

@@ -31,7 +31,7 @@
 
 
 <script>
-import { API_BASE } from "../config";
+import { API_BASE, apiFetch } from "../config";
 
 export default {
   data() {
@@ -49,7 +49,7 @@ export default {
   methods: {
     async addData() {
       try {
-        const res = await fetch(`${API_BASE}/add_customer.php`, {
+        const res = await apiFetch(`${API_BASE}/add_customer.php`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(this.customer)

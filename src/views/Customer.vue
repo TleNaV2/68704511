@@ -46,7 +46,7 @@
 
 <script>
 import { ref, onMounted } from "vue";
-import { API_BASE } from "../config";
+import { API_BASE, apiFetch } from "../config";
 
 export default {
   name: "CustomerList",
@@ -59,7 +59,7 @@ export default {
 
     const fetchdata = async () => {
       try {
-        const response = await fetch(`${API_BASE}/show_customer.php`);
+        const response = await apiFetch(`${API_BASE}/show_customer.php`);
 
         if (!response.ok) {
           throw new Error("ไม่สามารถดึงข้อมูลได้");
@@ -83,7 +83,7 @@ export default {
       if (!window.confirm(`ต้องการลบลูกค้า ${item.firstName} ${item.lastName} ใช่หรือไม่?`)) return;
 
       try {
-        const response = await fetch(`${API_BASE}/delete_customer.php`, {
+        const response = await apiFetch(`${API_BASE}/delete_customer.php`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ customer_id: item.customer_id })

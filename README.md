@@ -3,9 +3,9 @@
 ## หัวข้อฝึกสอบ
 
 โปรเจกต์นี้มีตัวอย่างการเข้าสู่ระบบ, CRUD, การแสดงข้อมูลแบบตาราง และเมนูนำทาง
-สำหรับทดลองในเครื่อง โดยหน้าเพิ่ม/แก้ไข/ลบจะแสดงให้ผู้ใช้ที่เข้าสู่ระบบแล้ว
-ส่วนการตรวจสิทธิ์ในตัวอย่างนี้เป็นการตรวจฝั่งหน้าเว็บเพื่อการเรียนรู้เท่านั้น
-ไม่ควรนำไปใช้ป้องกัน API ในระบบจริงโดยไม่มีการตรวจสอบสิทธิ์ฝั่งเซิร์ฟเวอร์
+สำหรับทดลองในเครื่อง โดยการแก้ไขข้อมูลต้องเข้าสู่ระบบก่อน และ API ตรวจ session
+ฝั่ง PHP ด้วย บัญชีลูกค้าคนแรกที่สมัครจะเป็นผู้ดูแล ส่วนบัญชีที่สมัครหลังจากนั้น
+เป็นลูกค้าทั่วไป
 
 ### 1. เข้าสู่ระบบและออกจากระบบ
 
@@ -13,7 +13,8 @@
 - API ตรวจสอบชื่อผู้ใช้และรหัสผ่าน: `php.api/login.php`
 - เมนูแสดงชื่อผู้ใช้และปุ่ม Logout: `src/components/Navbar.vue`
 - Router ตรวจสอบหน้าที่ต้องเข้าสู่ระบบ: `src/router/index.js`
-- สมัครลูกค้าก่อนทดลองเข้าสู่ระบบได้จากเมนู Register
+- สมัครบัญชีผู้ดูแลครั้งแรกได้จากเมนู Register บัญชีถัดไปจะไม่มีสิทธิ์ผู้ดูแล
+- PHP session และการตรวจสิทธิ์ API: `php.api/auth.php`
 
 ### 2. เพิ่ม แสดง แก้ไข และลบข้อมูล
 
@@ -44,13 +45,14 @@ npm install
 
 ### Database setup
 
-Start Apache and MySQL in XAMPP, create a database named `db_shop`, and import
+Start Apache and MySQL in XAMPP, create a database named `db_shop_clean`, and import
 `php.api/db_shop.sql` using phpMyAdmin. The SQL file contains the schema and
 sample product records, employee records, and the leave-request table. The
 leave page is available at `/leave`; a requester selects an employee from the
 employee list, submits a leave request, and can view requests for that employee.
 A signed-in administrator can review all pending requests.
 The assets API creates the `assets` table automatically when it is first requested.
+The database name can be changed with the `DB_NAME` environment variable.
 
 ### Compiles and hot-reloads for development
 ```

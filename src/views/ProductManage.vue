@@ -94,7 +94,7 @@
 
 <script>
 import { onBeforeUnmount, onMounted, reactive, ref } from "vue";
-import { API_BASE } from "@/config";
+import { API_BASE, apiFetch } from "@/config";
 
 export default {
   name: "ProductManage",
@@ -154,7 +154,7 @@ export default {
     async function loadProducts() {
       loading.value = true;
       try {
-        const result = await readResponse(await fetch(apiUrl));
+        const result = await readResponse(await apiFetch(apiUrl));
         if (!result.success || !Array.isArray(result.data)) {
           throw new Error(result.message || "ไม่สามารถโหลดข้อมูลสินค้าได้");
         }
@@ -216,7 +216,7 @@ export default {
       if (selectedImage.value) data.append("image", selectedImage.value);
 
       try {
-        const result = await readResponse(await fetch(apiUrl, { method: "POST", body: data }));
+        const result = await readResponse(await apiFetch(apiUrl, { method: "POST", body: data }));
         message.value = result.message || "บันทึกข้อมูลสินค้าสำเร็จ";
         resetForm();
         await loadProducts();
@@ -236,7 +236,7 @@ export default {
       data.append("action", "delete");
       data.append("product_id", product.product_id);
       try {
-        const result = await readResponse(await fetch(apiUrl, { method: "POST", body: data }));
+        const result = await readResponse(await apiFetch(apiUrl, { method: "POST", body: data }));
         message.value = result.message || "ลบสินค้าสำเร็จ";
         await loadProducts();
       } catch (deleteError) {

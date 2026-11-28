@@ -12,6 +12,17 @@ try {
         exit;
     }
 
+    $conn->exec("CREATE TABLE IF NOT EXISTS products (
+        product_id INT(11) NOT NULL AUTO_INCREMENT,
+        product_name VARCHAR(100) NOT NULL,
+        description TEXT DEFAULT NULL,
+        price DECIMAL(10,2) NOT NULL,
+        image TEXT DEFAULT NULL,
+        stock INT(11) NOT NULL,
+        created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+        PRIMARY KEY (product_id)
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci");
+
     $stmt = $conn->query("SELECT * FROM products ORDER BY product_id ASC");
     $products = $stmt->fetchAll(PDO::FETCH_ASSOC);
     $uploadDir = __DIR__ . DIRECTORY_SEPARATOR . 'uploads' . DIRECTORY_SEPARATOR;

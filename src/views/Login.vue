@@ -80,7 +80,7 @@
 </template>
 
 <script>
-import { API_BASE } from "../config";
+import { API_BASE, apiFetch } from "../config";
 
 export default {
 
@@ -110,7 +110,7 @@ export default {
                 this.loading = true;
 
                 // เรียก PHP API ด้วย Fetch API
-                const response = await fetch(
+                const response = await apiFetch(
                     `${API_BASE}/login.php`,
                     {
                         method: "POST",

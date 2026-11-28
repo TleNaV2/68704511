@@ -1,5 +1,7 @@
 <?php
 include 'condb.php';
+include 'auth.php';
+requireAuthenticatedUser();
 
 $data = json_decode(file_get_contents("php://input"), true);
 
@@ -15,6 +17,14 @@ if (
 }
 
 try {
+    $exists = $conn->prepare("SELECT customer_id FROM customers WHERE customer_id = :id");
+    $exists->execute([':id' => $data['customer_id']]);
+    if (!$exists->fetchColumn()) {
+        http_response_code(404);
+        echo json_encode(["success" => false, "message" => "ไม่พบข้อมูลลูกค้า"]);
+        exit;
+    }
+
     $params = [
         ':id'        => $data['customer_id'],
         ':firstName' => $data['firstName'],
@@ -42,5 +52,7 @@ try {
 
     echo json_encode(["success" => true, "message" => "แก้ไขข้อมูลลูกค้าเรียบร้อย"]);
 } catch (PDOException $e) {
-    echo json_encode(["success" => false, "message" => $e->getMessage()]);
+    error_log("Customer update error: " . $e->getMessage());
+    http_response_code(500);
+    echo json_encode(["success" => false, "message" => "ไม่สามารถแก้ไขข้อมูลลูกค้าได้"]);
 }

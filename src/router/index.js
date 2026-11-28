@@ -15,7 +15,8 @@ const routes = [
   {
     path: '/leave',
     name: 'leave',
-    component: () => import('../views/LeaveManagement.vue')
+    component: () => import('../views/LeaveManagement.vue'),
+    meta: { requiresAuth: true }
   },
   {
     path: '/product',
@@ -86,7 +87,8 @@ const routes = [
   {
     path: '/edit-contact/:id',
     name: 'edit-contact',
-    component: () => import('../views/Edit_contact.vue')
+    component: () => import('../views/Edit_contact.vue'),
+    meta: { requiresAuth: true }
   },
   {
     path: '/contact',

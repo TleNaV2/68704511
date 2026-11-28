@@ -31,7 +31,7 @@
 
 <script>
 import { ref, onMounted } from "vue";
-import { API_BASE } from "@/config";
+import { API_BASE, apiFetch } from "@/config";
 
 export default {
   name: "ProductCatalog",
@@ -43,7 +43,7 @@ export default {
 
     const fetchProducts = async () => {
       try {
-        const response = await fetch(`${apiBase}/show_product.php`);
+        const response = await apiFetch(`${apiBase}/show_product.php`);
 
         if (!response.ok) {
           throw new Error("ไม่สามารถดึงข้อมูลได้");

@@ -18,7 +18,7 @@
           <th>ชื่อ-นามสกุล</th>
           <th>Email</th>
           <th>วันที่สร้าง</th>
-          <th>จัดการ</th>
+          <th v-if="isLoggedIn">จัดการ</th>
         </tr>
       </thead>
 
@@ -31,7 +31,7 @@
           <td>{{ contact.fullname }}</td>
           <td>{{ contact.email }}</td>
           <td>{{ formatDate(contact.created_at) }}</td>
-          <td>
+          <td v-if="isLoggedIn">
             <router-link :to="`/edit-contact/${contact.contact_id}`" class="btn btn-warning btn-sm me-1">แก้ไข</router-link>
             <button class="btn btn-danger btn-sm" @click="deleteContact(contact)">ลบ</button>
           </td>
@@ -51,7 +51,7 @@
 
 <script>
 import { ref, onMounted } from 'vue'
-import { API_BASE } from '../config'
+import { API_BASE, apiFetch } from '../config'
 
 export default {
   name: 'ContactList',
@@ -60,6 +60,7 @@ export default {
     const contacts = ref([])
     const loading = ref(true)
     const error = ref(null)
+    const isLoggedIn = ref(localStorage.getItem('adminLogin') === 'true')
 
     const formatDate = (value) => {
       if (!value) return '-'
@@ -74,7 +75,7 @@ export default {
 
     const fetchContacts = async () => {
       try {
-        const response = await fetch(`${API_BASE}/show_contact.php`)
+        const response = await apiFetch(`${API_BASE}/show_contact.php`)
 
         if (!response.ok) {
           throw new Error('ไม่สามารถดึงข้อมูลติดต่อเราได้')
@@ -98,7 +99,7 @@ export default {
       if (!window.confirm(`ต้องการลบรายการ "${contact.subject}" ใช่หรือไม่?`)) return
 
       try {
-        const response = await fetch(`${API_BASE}/delete_contact.php`, {
+        const response = await apiFetch(`${API_BASE}/delete_contact.php`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ contact_id: contact.contact_id })
@@ -122,6 +123,7 @@ export default {
       contacts,
       loading,
       error,
+      isLoggedIn,
       formatDate,
       deleteContact
     }

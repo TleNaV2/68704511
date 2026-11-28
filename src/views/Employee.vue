@@ -49,7 +49,7 @@
 
 <script>
 import { ref, onMounted } from 'vue'
-import { API_BASE } from '../config'
+import { API_BASE, apiFetch } from '../config'
 
 export default {
   name: 'EmployeeTable',
@@ -62,7 +62,7 @@ export default {
 
     const fetchEmployees = async () => {
       try {
-        const response = await fetch(`${API_BASE}/show_employee.php`)
+        const response = await apiFetch(`${API_BASE}/show_employee.php`)
 
         if (!response.ok) {
           throw new Error('ไม่สามารถดึงข้อมูลพนักงานได้')
@@ -86,7 +86,7 @@ export default {
       if (!window.confirm(`ต้องการลบพนักงาน ${employee.firstName} ${employee.lastName} ใช่หรือไม่?`)) return
 
       try {
-        const response = await fetch(`${API_BASE}/delete_employee.php`, {
+        const response = await apiFetch(`${API_BASE}/delete_employee.php`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ emp_id: employee.emp_id })

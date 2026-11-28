@@ -58,7 +58,7 @@
           <li class="nav-item">
             <router-link class="nav-link" to="/about">About</router-link>
           </li>
-          <li class="nav-item">
+          <li v-if="isLoggedIn" class="nav-item">
             <router-link class="nav-link" to="/leave">ระบบการลา</router-link>
           </li>
           <li class="nav-item">
@@ -92,17 +92,21 @@
           </button>
         </div>
       </div>
+      <div v-if="logoutError" class="text-white small ms-3" role="alert">{{ logoutError }}</div>
     </div>
   </nav>
 </template>
 
 <script>
+import { API_BASE, apiFetch } from "../config";
+
 export default {
   name: "Navbar",
   data() {
     return {
       isLoggedIn: false,
-      userName: ""
+      userName: "",
+      logoutError: ""
     };
   },
   mounted() {
@@ -129,10 +133,20 @@ export default {
       }
     },
     async logout() {
-      localStorage.removeItem("adminLogin");
-      localStorage.removeItem("user");
-      this.checkLogin();
-      await this.$router.push("/login");
+      this.logoutError = "";
+      try {
+        const response = await apiFetch(`${API_BASE}/logout.php`, { method: "POST" });
+        const result = await response.json();
+        if (!response.ok || !result.success) {
+          throw new Error(result.message || "ออกจากระบบไม่สำเร็จ");
+        }
+        localStorage.removeItem("adminLogin");
+        localStorage.removeItem("user");
+        this.checkLogin();
+        await this.$router.push("/login");
+      } catch (error) {
+        this.logoutError = error.message || "ไม่สามารถเชื่อมต่อ Server เพื่อออกจากระบบได้";
+      }
     }
   },
   watch: {
