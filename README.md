@@ -46,7 +46,7 @@ npm install
 ### Database setup
 
 Start Apache and MySQL in XAMPP, create a database named `db_shop_clean`, and import
-`php.api/db_shop.sql` using phpMyAdmin. The SQL file contains the schema and
+`php.api/db_shop_schema.sql` using phpMyAdmin. The SQL file contains the schema and
 sample product records, employee records, and the leave-request table. The
 leave page is available at `/leave`; a requester selects an employee from the
 employee list, submits a leave request, and can view requests for that employee.
